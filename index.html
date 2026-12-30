@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#08152f">
+<title>Новогодняя доставка — Л-1-Р</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marck+Script&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#08152f;color:white;font-family:Comfortaa,sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.screen{display:none;min-height:100vh;position:relative;overflow:hidden;padding:30px 16px;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.active{display:flex}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);margin:12px 0}
+h2{font-size:clamp(1.5rem,5vw,2.5rem)}
+p{line-height:1.7}
+.script{font-family:"Marck Script",cursive;color:#ffdf91}
+.eyebrow{letter-spacing:4px;color:#c9e8ff;font-size:.8rem}
+.main-btn{background:linear-gradient(135deg,#fff0b7,#ffc75e);color:#17233c;padding:16px 27px;border:0;border-radius:40px;font-size:1rem;font-weight:bold;margin:12px;box-shadow:0 0 25px #ffcf6a55;position:relative;z-index:10}
+.secondary-btn{background:#ffffff20;border:1px solid #ffffff55;color:white;padding:13px 22px;border-radius:30px;margin:8px;position:relative;z-index:10}
+.big-star{font-size:5rem;filter:drop-shadow(0 0 25px #ffe58b);animation:pulse 2s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12);filter:drop-shadow(0 0 38px #ffe58b)}}
+#intro{background:radial-gradient(circle at 50% 45%,#244c78,#08152f 72%)}
+.intro-card{max-width:720px;padding:30px 12px;z-index:2}
+.intro-card h1{color:#ffe4a0;text-shadow:0 0 25px #ffc75e66}
+.intro-card .script{font-size:clamp(2rem,6vw,3.5rem)}
+#journey{background:linear-gradient(#08152f,#163b60 65%,#8ab3c5)}
+.mountains{position:absolute;bottom:0;width:120%;height:45%;left:-10%;background:#102b49;clip-path:polygon(0 75%,12% 35%,22% 68%,37% 10%,53% 70%,69% 25%,83% 75%,93% 42%,100% 70%,100% 100%,0 100%)}
+.mountains.back{height:53%;opacity:.45;background:#b6d7e8;transform:translateX(7%)}
+.road{position:absolute;bottom:-30px;width:110%;height:100px;background:#172b3b;transform:perspective(200px) rotateX(10deg)}
+.road:after{content:"";position:absolute;top:45px;left:0;width:100%;border-top:5px dashed #ffe3a2}
+.tree{position:absolute;bottom:65px;font-size:clamp(3rem,8vw,6rem);animation:treeMove 5s linear infinite}
+@keyframes treeMove{from{transform:translateX(110vw)}to{transform:translateX(-120vw)}}
+.truck{position:absolute;bottom:65px;left:-180px;z-index:4;width:160px;height:95px;animation:drive 13s linear forwards;filter:drop-shadow(0 8px 10px #0008)}
+.truck-icon{position:absolute;left:0;bottom:0;font-size:5.7rem;display:block;transform:scaleX(-1)}
+.truck-label{position:absolute;top:12px;left:52px;font-size:12px;color:#17314b;font-weight:bold;background:#fff0bd;padding:4px 8px;border-radius:6px;z-index:2}
+@keyframes drive{0%{left:-180px}100%{left:calc(100% + 180px)}}
+.journey-text{z-index:3;margin-top:-220px}
+#packages{background:radial-gradient(ellipse at center,#24466a,#08152f 80%)}
+.package-area{width:min(950px,100%);padding:20px;border:2px solid #d5b77b;border-radius:25px;background:linear-gradient(135deg,#62442d,#2c2530);box-shadow:inset 0 0 25px #0008,0 15px 40px #0008}
+.package-area h2{color:#ffe4a0}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:20px}
+.person{min-height:90px;padding:13px 8px;color:#382719;background:linear-gradient(135deg,#fff0ca,#d6a86a);border:2px solid #ffe2a1;border-radius:12px;box-shadow:0 5px 10px #0005;font-size:.85rem;font-weight:bold;transition:.2s}
+.person:active{transform:scale(.97)}
+.person small{display:block;margin-top:7px;font-size:.7rem;font-weight:400}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#020a18dd;padding:20px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-card{width:min(520px,100%);padding:30px 22px;border:1px solid #ffe3a0;border-radius:25px;background:linear-gradient(145deg,#1d4165,#101c39);box-shadow:0 0 50px #ffc75e33;animation:appear .4s ease}
+@keyframes appear{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.modal-card h2{color:#ffe4a0}
+.greeting{font-size:1.05rem;line-height:1.9}
+#wish{background:radial-gradient(circle at 50% 100%,#31577b,#101b3c 65%,#050c21)}
+.wish-instruction{max-width:600px;font-size:1.1rem}
+.lantern-preview{font-size:6rem;margin:15px;filter:drop-shadow(0 0 20px #ffcc70);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px)}}
+#space{background:radial-gradient(circle at 50% 50%,#172b5b,#080d27 55%,#020512)}
+.cosmos{position:absolute;inset:0;overflow:hidden}
+.cosmos-star{position:absolute;color:white;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.6)}}
+.planet{position:absolute;border-radius:50%;box-shadow:inset -15px -10px 25px #0009,0 0 35px #6b9bff33}
+.planet.one{width:90px;height:90px;background:linear-gradient(135deg,#b27bdb,#364c9b);top:15%;left:12%}
+.planet.two{width:55px;height:55px;background:linear-gradient(135deg,#e6a56c,#8b4b6a);top:27%;right:12%}
+.lantern-flight{position:absolute;left:50%;bottom:-100px;transform:translateX(-50%);font-size:5rem;z-index:3;filter:drop-shadow(0 0 25px #ffbd52)}
+.lantern-flight.launch{animation:ascend 6s cubic-bezier(.25,.55,.3,1) forwards}
+@keyframes ascend{0%{bottom:-100px;transform:translateX(-50%) scale(1);opacity:1}55%{bottom:48%;transform:translateX(-50%) scale(.8);opacity:1}78%{bottom:75%;transform:translateX(-50%) scale(.5);opacity:1}100%{bottom:88%;transform:translateX(-50%) scale(.05);opacity:0}}
+.final-star{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(0);font-size:2rem;opacity:0;color:#fff5b0;text-shadow:0 0 15px white,0 0 40px #ffda65,0 0 90px #ffbc42}
+.final-star.born{animation:starBirth 2s ease-out forwards,pulse 2s 2s infinite alternate}
+@keyframes starBirth{0%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:0}60%{transform:translate(-50%,-50%) scale(3) rotate(180deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1.8) rotate(360deg);opacity:1}}
+.space-message{position:absolute;bottom:13%;left:10px;right:10px;opacity:0;transition:opacity 2s;z-index:5}
+.space-message.visible{opacity:1}
+#final{background:radial-gradient(circle at 50% 45%,#294b76,#08152f 75%)}
+.footer-note{color:#c8dff2;font-size:.85rem;margin-top:25px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.flake{position:absolute;top:-20px;color:white;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:500px){.package-area{padding:13px}.people-grid{grid-template-columns:repeat(2,1fr);gap:9px}.person{font-size:.75rem;min-height:82px}.truck-icon{font-size:4.7rem}.truck{width:130px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<section class="screen active" id="intro">
+ <div class="intro-card">
+  <div class="big-star">✦</div><div class="eyebrow">НОВОГОДНЯЯ ДОСТАВКА</div>
+  <h1>Группа Л-1-Р</h1><div class="script">С Новым 2027 годом!</div>
+  <p>Похоже, для вас уже приготовили кое-что особенное…</p>
+  <p>Одна необычная доставка отправляется прямо к вам!</p>
+  <button class="main-btn" id="startBtn">🎁 Начать доставку</button>
+ </div>
+</section>
+<section class="screen" id="journey">
+ <div class="mountains back"></div><div class="mountains"></div>
+ <div class="journey-text"><div class="eyebrow">СПЕЦИАЛЬНЫЙ РЕЙС</div><h2>Посылки уже в пути!</h2><p>Зимняя доставка для самой особенной группы ❄️</p></div>
+ <div class="tree" style="left:0;animation-delay:-1s">🌲</div><div class="tree" style="left:25%;font-size:4rem;animation-delay:-3s">🎄</div><div class="tree" style="left:70%;animation-delay:-2s">🌲</div><div class="tree" style="left:95%;font-size:4rem;animation-delay:-4s">🎄</div>
+ <div class="road"></div><div class="truck" id="truck"><span class="truck-icon">🚚</span><span class="truck-label">Л-1-Р</span></div>
+ <div style="position:absolute;top:15%;font-size:2rem">✨ 🎆 ✨</div>
+ <button class="main-btn" id="arrivalBtn" style="position:absolute;bottom:25px;z-index:10;display:none">📦 Посмотреть посылки</button>
+</section>
+<section class="screen" id="packages">
+ <div class="package-area"><div class="eyebrow">ПОСЫЛКИ ДОСТАВЛЕНЫ</div><h2>🎁 Багажник поздравлений</h2><p>Найди свою посылку и нажми на неё!</p><div class="people-grid" id="peopleGrid"></div></div>
+ <p style="color:#d8eaff">Каждая посылка приготовлена лично для своего получателя ❤️</p>
+ <button class="secondary-btn" id="skipWish">Перейти к финальному сюрпризу ✨</button>
+</section>
+<section class="screen" id="wish">
+ <div class="big-star">🌠</div><div class="eyebrow">МАЛЕНЬКОЕ НОВОГОДНЕЕ ЧУДО</div>
+ <h1 class="script">Загадай желание…</h1>
+ <p class="wish-instruction">Закрой глаза на мгновение и загадай самое важное желание. Только никому его не рассказывай — пусть оно останется твоим секретом 🤫</p>
+ <div class="lantern-preview">🏮</div><p>Когда будешь готов(а), отправь его в небо.</p>
+ <button class="main-btn" id="launchBtn">Отправить в небо ✨</button>
+</section>
+<section class="screen" id="space">
+ <div class="cosmos" id="cosmos"><div class="planet one"></div><div class="planet two"></div></div>
+ <div class="lantern-flight" id="flyingLantern">🏮</div><div class="final-star" id="finalStar">✦</div>
+ <div class="space-message" id="spaceMessage"><h2 class="script" style="font-size:2.5rem">Пусть твоё желание сбудется!</h2><p>Теперь у него есть своя звезда ⭐</p><button class="main-btn" id="continueBtn">Продолжить</button></div>
+</section>
+<section class="screen" id="final">
+ <div class="big-star">🌟</div><div class="eyebrow">ДОСТАВКА ЗАВЕРШЕНА</div>
+ <h1 class="script">Увидимся через год!</h1>
+ <h2 id="finalGreeting">С Новым 2027 годом, Л-1-Р! ❤️</h2>
+ <p style="max-width:600px">Пусть впереди будет больше счастливых моментов, ярких впечатлений, хороших новостей и поводов улыбаться. Пусть каждый найдёт что-то своё, важное и настоящее.</p>
+ <div style="font-size:2.5rem">🎄 ❄️ 🎁 🎆</div><p class="footer-note" id="finalFooter">С теплом и новогодним настроением — вашей группе Л-1-Р.</p>
+</section>
+<div class="modal" id="greetingModal">
+ <div class="modal-card"><div class="big-star" style="font-size:3rem">🎁</div><div class="eyebrow">ТВОЯ ЛИЧНАЯ ПОСЫЛКА</div>
+ <h2 id="modalName"></h2><p class="greeting" id="modalGreeting"></p><button class="main-btn" id="thanksBtn">Спасибо! ❤️</button></div>
+</div>
+<script>
+const people = [
+{name:"Солякова Алиса",text:"Пусть этот год принесёт тебе много радости, приятных неожиданностей и моментов, которые захочется вспоминать. Пусть рядом будут хорошие люди, а мечты постепенно становятся реальностью! ✨"},
+{name:"Сорокин Роман",text:"Желаю тебе уверенности в своих силах, успехов в учёбе и побольше классных событий. Пусть новый год будет насыщенным, удачным и по-настоящему крутым! 🎄"},
+{name:"Баринова Арина",text:"Пусть в новом году будет много улыбок, вдохновения, добрых встреч и приятных сюрпризов. Пусть мечты сбываются! 💫"},
+{name:"Бурко Софья",text:"Желаю тебе яркого года, новых возможностей, верных друзей и побольше поводов гордиться собой. Пусть всё хорошее обязательно случается! ❄️"},
+{name:"Танасогло Тимур",text:"Пусть новый год принесёт удачу, интересные возможности, силы для новых целей и много поводов сказать: «Вот это был отличный год!» 🚀"},
+{name:"Мицкевич Дарья",text:"Желаю тебе тепла, радости, вдохновения и исполнения самых заветных желаний. Пусть каждый месяц нового года приносит что-нибудь хорошее! 🌟"},
+{name:"Клемёнкина Мария",text:"Пусть впереди ждут приятные открытия, хорошие люди, успехи и незабываемые моменты. Желаю, чтобы этот год был добрым и счастливым! 🎁"},
+{name:"Шляева Марина",text:"Желаю тебе побольше радостных дней, уверенности, интересных событий и приятных сюрпризов. Пусть всё задуманное постепенно получается! 💛"},
+{name:"Хрусталева Мария",text:"Пусть новый год будет наполнен улыбками, яркими впечатлениями, добрыми встречами и новыми достижениями. Счастья и отличного настроения! ✨"},
+{name:"Глубокова Мария",text:"Желаю тебе вдохновения, душевного тепла, удачи и множества счастливых моментов. Пусть впереди будет много хорошего! 🎄"},
+{name:"Зулкайнаров Ромиш",text:"ДА ЭТО Я 😂 Пусть у меня всё получится, планы сбудутся, а новый год принесёт побольше хороших событий, удачи и незабываемых моментов!"},
+{name:"Бахтияров Рамиль",text:"Желаю тебе крепкого настроя, успехов, верных друзей и новых возможностей. Пусть год будет интересным, весёлым и удачным! 🚀"},
+{name:"Бочкарева Ирина",text:"Пусть новый год подарит тебе много поводов улыбаться, приятных встреч, вдохновения и исполнения желаний. Всего самого доброго! 🌠"},
+{name:"Акчурина Дарья",text:"Желаю тебе ярких впечатлений, хороших новостей, успехов во всех начинаниях и побольше счастливых мгновений! ❄️"},
+{name:"Борисова Анастасия",text:"Пусть впереди будет много возможностей, радостных событий, приятных сюрпризов и людей, с которыми легко и хорошо. С Новым годом! 💫"},
+{name:"Волкова Алина",text:"Желаю тебе прекрасного года, исполнения желаний, новых достижений и множества моментов, которые согревают душу. Пусть всё будет отлично! ❤️"},
+{name:"Панкова Анна",text:"Пусть новый год принесёт тебе радость, вдохновение, удачу и много интересных событий. Желаю, чтобы мечты находили дорогу к исполнению! 🎁"},
+{name:"Шумилова Ирина",text:"Желаю тебе больше счастливых дней, хорошего настроения, успехов и приятных неожиданностей. Пусть год будет светлым и добрым! ⭐"},
+{name:"Желтикова Анастасия",text:"Пусть этот год будет полон улыбок, тёплых встреч, новых впечатлений и маленьких чудес. Желаю тебе всего самого лучшего! 🎄"},
+{name:"Вафаев Руслан",text:"Желаю тебе сил для больших целей, удачи в нужный момент, отличных друзей и побольше поводов радоваться жизни. С Новым годом! 🚀"},
+{name:"Тимошенко Милана",text:"Пусть новый год будет ярким, добрым и счастливым. Желаю исполнения желаний, вдохновения и множества приятных моментов! 🌟"},
+{name:"Седенкова Виктория",text:"Желаю тебе радости, успехов, интересных открытий и настоящего новогоднего волшебства. Пусть всё хорошее обязательно сбудется! ✨"},
+{name:"Кириллов Иван",text:"Пусть год принесёт новые достижения, интересные возможности, удачу и незабываемые впечатления. Желаю, чтобы всё задуманное получилось! 🎆"},
+{name:"Штефанов Радион",text:"Желаю тебе отличного настроения, верных друзей, успехов и побольше ярких событий. Пусть новый год будет мощным и удачным! 💫"},
+{name:"Волкова Дарья",text:"Пусть в новом году будет много счастья, вдохновения, добрых встреч и приятных сюрпризов. Желаю исполнения желаний и чудесного года! ❤️"},
+{name:"Григорян Айк",text:"Желаю тебе удачи, новых достижений, отличного настроения и побольше ярких событий. Пусть новый год принесёт много хорошего! 🎄"},
+{name:"Паликиржа Маша",text:"Пусть новый год будет наполнен радостью, приятными встречами, вдохновением и исполнением желаний. Счастья и волшебства! ✨"}
+];
+
+let selectedPerson = null;
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+const grid=document.getElementById("peopleGrid");
+people.forEach((person,index)=>{
+ const button=document.createElement("button");
+ // Все карточки намеренно используют один и тот же класс и оформление.
+ button.className="person";
+ button.innerHTML="🎁 "+person.name+"<small>Нажми, чтобы открыть</small>";
+ button.addEventListener("click",()=>openGreeting(index));
+ grid.appendChild(button);
+});
+
+function openGreeting(index){
+ selectedPerson=people[index];
+ document.getElementById("modalName").textContent=selectedPerson.name;
+ document.getElementById("modalGreeting").textContent=selectedPerson.text;
+ document.getElementById("greetingModal").classList.add("show");
+}
+function closeGreeting(){
+ document.getElementById("greetingModal").classList.remove("show");
+ showScreen("wish");
+}
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+ showScreen("journey");
+ const truck=document.getElementById("truck");
+ const btn=document.getElementById("arrivalBtn");
+ btn.style.display="none";
+ truck.style.animation="none";
+ void truck.offsetWidth;
+ truck.style.animation="drive 13s linear forwards";
+ setTimeout(()=>{btn.style.display="inline-block"},13000);
+});
+document.getElementById("arrivalBtn").addEventListener("click",()=>showScreen("packages"));
+document.getElementById("skipWish").addEventListener("click",()=>showScreen("wish"));
+document.getElementById("thanksBtn").addEventListener("click",closeGreeting);
+document.getElementById("continueBtn").addEventListener("click",()=>showScreen("final"));
+
+function makeStars(){
+ const cosmos=document.getElementById("cosmos");
+ for(let i=0;i<100;i++){
+  const star=document.createElement("span");
+  star.className="cosmos-star";
+  star.textContent=Math.random()>.85?"✦":"·";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.fontSize=(Math.random()*17+7)+"px";
+  star.style.animationDelay=Math.random()*3+"s";
+  cosmos.appendChild(star);
+ }
+}
+function launchLantern(){
+ showScreen("space");
+ const lantern=document.getElementById("flyingLantern");
+ const star=document.getElementById("finalStar");
+ const message=document.getElementById("spaceMessage");
+ lantern.style.display="block";
+ lantern.classList.remove("launch");
+ star.classList.remove("born");
+ message.classList.remove("visible");
+ void lantern.offsetWidth;
+ lantern.classList.add("launch");
+ setTimeout(()=>{lantern.style.display="none";star.classList.add("born")},5700);
+ setTimeout(()=>{message.classList.add("visible")},7800);
+}
+document.getElementById("launchBtn").addEventListener("click",launchLantern);
+
+// Имя берётся из выбранной посылки. Если карточки пропущены,
+// финальная надпись остаётся общей, как в исходной версии.
+document.getElementById("continueBtn").addEventListener("click",()=>{
+ const heading=document.getElementById("finalGreeting");
+ const footer=document.getElementById("finalFooter");
+ if(selectedPerson){
+  heading.textContent="С Новым 2027 годом, "+selectedPerson.name+"! ❤️";
+  footer.textContent="С теплом и новогодним настроением — для тебя, "+selectedPerson.name+".";
+ }else{
+  heading.textContent="С Новым 2027 годом, Л-1-Р! ❤️";
+  footer.textContent="С теплом и новогодним настроением — вашей группе Л-1-Р.";
+ }
+ showScreen("final");
+});
+
+function makeSnow(){
+ const snow=document.getElementById("snow");
+ for(let i=0;i<45;i++){
+  const flake=document.createElement("span");
+  flake.className="flake";
+  flake.textContent=Math.random()>.5?"❄":"·";
+  flake.style.left=Math.random()*100+"%";
+  flake.style.fontSize=(Math.random()*12+8)+"px";
+  flake.style.animationDuration=(Math.random()*8+7)+"s";
+  flake.style.animationDelay=(-Math.random()*12)+"s";
+  snow.appendChild(flake);
+ }
+}
+makeSnow();
+makeStars();
+</script>
+</body>
+</html>
